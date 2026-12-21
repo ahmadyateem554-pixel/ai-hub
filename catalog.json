@@ -1,0 +1,120 @@
+{
+  "_readme": "Everything the Setup screen offers. Add an AI or a connector here (see CONTRIBUTING.md); users can also add their own in Setup. AIs with \"run\" use the generic adapter: advisor mode (empty folder) unless the user turns on full control.",
+  "ais": [
+    {
+      "id": "claude",
+      "name": "Claude",
+      "by": "Anthropic",
+      "plan": "Claude Pro, Max, Team or Enterprise",
+      "install": "winget install Anthropic.ClaudeCode",
+      "login": "claude auth login"
+    },
+    {
+      "id": "codex",
+      "name": "ChatGPT",
+      "by": "OpenAI (Codex)",
+      "plan": "Any paid ChatGPT plan",
+      "install": "winget install OpenAI.Codex",
+      "login": "codex login"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "by": "Google (Antigravity)",
+      "plan": "Google account (free, Pro or Ultra)",
+      "install": "irm https://antigravity.google/cli/install.ps1 | iex",
+      "login": "agy login",
+      "note": "Google has not confirmed that consumer plans may be driven by another app. Check their terms."
+    },
+    {
+      "id": "copilot",
+      "name": "Copilot",
+      "by": "GitHub",
+      "plan": "Any GitHub account (free: about 50 requests a month)",
+      "install": "winget install GitHub.Copilot",
+      "login": "copilot login"
+    },
+    {
+      "id": "grok",
+      "name": "Grok Build",
+      "by": "SpaceXAI (formerly Cursor)",
+      "plan": "SpaceXAI account (SuperGrok or X Premium+)",
+      "install": "irm https://x.ai/cli/unified/install.ps1 | iex",
+      "login": "grok login --device-auth",
+      "run": "grok -p {prompt} --no-auto-update",
+      "fullArgs": "--always-approve",
+      "untested": true,
+      "strengths": "coding questions, quick code reviews",
+      "risk": "With full control AI Hub adds --always-approve: Grok can change or delete any file in the project and run commands without asking."
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi Code",
+      "by": "Moonshot AI",
+      "plan": "Kimi Code membership",
+      "install": "Start-Process https://www.kimi.com/code",
+      "login": "kimi",
+      "loginHint": "type /login, finish in the browser, then /exit",
+      "run": "kimi -p {prompt}",
+      "untested": true,
+      "strengths": "long documents, coding questions",
+      "risk": "Kimi approves every action by itself when run this way: with full control it can change or delete any project file and run commands without asking."
+    },
+    {
+      "id": "vibe",
+      "name": "Mistral Vibe",
+      "by": "Mistral AI",
+      "plan": "Mistral account (Le Chat Pro or Team)",
+      "install": "irm https://astral.sh/uv/install.ps1 | iex; & \"$HOME\\.local\\bin\\uv.exe\" tool install --python 3.14 mistral-vibe",
+      "login": "vibe --setup",
+      "loginHint": "choose Launch browser and sign in",
+      "run": "vibe -p {prompt}",
+      "untested": true,
+      "strengths": "European-hosted second opinion, writing and coding questions",
+      "risk": "Vibe approves its own actions when run this way: with full control it can change or delete project files without asking. Windows support is secondary."
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro",
+      "by": "AWS (formerly Amazon Q)",
+      "plan": "AWS Builder ID (free tier)",
+      "install": "Start-Process https://kiro.dev/docs/cli/",
+      "login": "kiro-cli login",
+      "run": "kiro-cli chat --no-interactive {prompt}",
+      "untested": true,
+      "strengths": "AWS and cloud questions",
+      "risk": "With full control Kiro works in your project folder and may change files according to its own trust settings."
+    }
+  ],
+  "connectors": [
+    {
+      "id": "canva",
+      "name": "Canva",
+      "by": "Canva",
+      "url": "https://mcp.canva.com/mcp",
+      "does": "Create and edit designs, presentations and social posts in your Canva account"
+    },
+    {
+      "id": "lovable",
+      "name": "Lovable",
+      "by": "Lovable",
+      "url": "https://mcp.lovable.dev",
+      "does": "Create and change Lovable web apps",
+      "note": "Uses your Lovable credits, the same as working in Lovable."
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "by": "Hugging Face",
+      "url": "https://huggingface.co/mcp?login",
+      "does": "Search models, datasets and papers; run community Spaces (image, audio and more)"
+    },
+    {
+      "id": "linear",
+      "name": "Linear",
+      "by": "Linear",
+      "url": "https://mcp.linear.app/mcp",
+      "does": "Read and create issues and projects"
+    }
+  ]
+}

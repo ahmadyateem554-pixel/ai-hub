@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Hub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="map-open">
+
+  <aside class="sidebar glass" id="sidebar" aria-label="Chats and provider status">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="1.4" fill="none" opacity=".7"><path d="M16 16 6 8M16 16l10-8M16 16v11"/></g>
+        <circle cx="16" cy="16" r="4.5" fill="#d97757"/>
+        <circle cx="6" cy="8" r="3" fill="#7c8cff"/><circle cx="26" cy="8" r="3" fill="#10a37f"/><circle cx="16" cy="27" r="2.6" fill="#ffd166"/>
+      </svg>
+      <span>AI HUB</span>
+    </div>
+    <button id="newChat" class="btn primary wide" type="button">+ New chat</button>
+    <div class="side-label">Chats</div>
+    <ul id="chatList" class="chat-list"></ul>
+    <div class="side-label">Providers</div>
+    <ul id="provStatus" class="prov-status"></ul>
+    <button id="setupBtn" class="btn ghost wide" type="button">&#9881; Setup: choose and connect AIs</button>
+  </aside>
+
+  <main class="center">
+    <header class="topbar glass">
+      <div class="top-row">
+        <button id="sideToggle" class="icon-btn narrow-only" type="button" aria-label="Toggle chat list">&#9776;</button>
+        <div class="tabs" id="tabs" role="tablist" aria-label="Providers"></div>
+        <div class="top-right">
+          <span id="demoBadge" class="badge" hidden>DEMO</span>
+          <span id="conn" class="conn" role="status" aria-live="polite"><i></i><b>connecting</b></span>
+          <button id="mapToggle" class="btn ghost" type="button" aria-expanded="true" aria-controls="mapPanel">Task map</button>
+        </div>
+      </div>
+      <section id="usagePanel" class="usage" role="tabpanel" aria-live="polite"></section>
+    </header>
+
+    <section id="transcript" class="transcript" tabindex="0" aria-label="Conversation"></section>
+
+    <footer class="composer glass">
+      <div id="runProg" class="run-prog" hidden></div>
+      <div id="chips" class="chips"></div>
+      <div class="comp-row">
+        <button id="pickFolder" class="btn ghost" type="button" aria-label="Attach a working folder">&#128193; Folder</button>
+        <button id="pickFiles" class="btn ghost" type="button" aria-label="Attach files">&#128206; Files</button>
+        <input id="fileInput" type="file" multiple hidden>
+        <textarea id="input" rows="1" placeholder="Describe what the team should do…  (Enter to send, Shift+Enter for newline, paste or drop images)" aria-label="Message"></textarea>
+        <button id="stop" class="btn danger" type="button" hidden aria-label="Stop the current run">Stop</button>
+        <button id="send" class="btn primary" type="button">Send</button>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="map glass" id="mapPanel" aria-label="Task map">
+    <div class="map-head"><span>TASK MAP</span><button id="mapClose" class="icon-btn" type="button" aria-label="Close task map">&#10005;</button></div>
+    <svg id="mapSvg" viewBox="0 0 360 440" role="img" aria-label="Live graph of orchestrator, providers and tasks"></svg>
+    <ol id="mapTasks" class="map-tasks"></ol>
+    <div id="legend" class="legend"></div>
+  </aside>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="setup" class="setup glass" aria-labelledby="setupTitle">
+  <div class="setup-head"><h2 id="setupTitle">Connect your AIs</h2><button id="setupX" class="icon-btn" type="button" aria-label="Close setup">&times;</button></div>
+  <p id="setupLead" class="setup-lead"></p>
+  <div id="setupBody"></div>
+  <div class="setup-foot"><span id="setupNote"></span><button id="setupBack" class="btn ghost" type="button" hidden>Back</button><button id="setupNext" class="btn primary" type="button">Continue</button></div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

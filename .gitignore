@@ -1,0 +1,16 @@
+# dependencies and build output
+node_modules/
+dist/
+
+# runtime data: chats, uploads, setup choices (private)
+data/
+
+# local tool state and notes (private)
+receipts/
+review-receipts/
+.briefs/
+.claude/
+.claude-flow/
+*.log
+.env
+.env.*

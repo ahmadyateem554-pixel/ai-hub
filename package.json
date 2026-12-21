@@ -1,0 +1,47 @@
+{
+  "name": "ai-hub",
+  "productName": "AI Hub",
+  "version": "1.0.0",
+  "description": "One chat for the AIs you already pay for: Claude, ChatGPT, Gemini and Copilot plan, work and review together through their official apps. No API keys.",
+  "author": "AI Hub contributors",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "node server.js",
+    "app": "electron .",
+    "test": "node test/smoke.js",
+    "icon": "node tools/make-icon.js",
+    "dist": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "app.aihub.desktop",
+    "productName": "AI Hub",
+    "files": [
+      "server.js",
+      "orchestrator.js",
+      "providers.js",
+      "catalog.json",
+      "public/**",
+      "electron/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "AI Hub"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0"
+  }
+}
