@@ -7,7 +7,7 @@ Short record of what changed, newest first. The reasons, the alternatives and th
 
 ## Unreleased
 
-- Nothing yet.
+- Logo shown at the top of the README and as the browser-tab icon (`public/icon.png`, a copy of `build/icon.png`).
 
 ## 2026-12-21: v1.0.0 release
 

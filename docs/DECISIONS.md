@@ -1002,6 +1002,16 @@ to a new public GitHub repository; and add a reminder in the main docs to push a
 - **Not verified:** running the NSIS installer itself (install, shortcut, uninstall); the app with real AIs. The
   installer is not code-signed, so SmartScreen warns.
 
+### 14.5 Show the logo on the repo page and in the browser tab
+
+- **Decision / change:** the README starts with the app icon (`build/icon.png`, 128 px, centred), and the web page
+  links `public/icon.png` (a copy, because the server only serves `public/`) as its favicon.
+- **Why:** the owner did not see the logo on the repository page; the browser tab had no icon either.
+- **Alternatives:** serving `build/` from the server (rejected: widens what the server exposes). GitHub's social
+  preview image can only be set in the repository settings page, not through the API, so it is left to the owner.
+- **Tested:** `npm test`; `/icon.png` returns the PNG from the running server; the README image renders on GitHub.
+- **Not verified:** the desktop app's taskbar icon (already set from `build/icon.png` by electron-builder).
+
 ---
 
 ## Strategies tried

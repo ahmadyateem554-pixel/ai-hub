@@ -1,3 +1,5 @@
+<p align="center"><img src="build/icon.png" alt="AI Hub logo" width="128"></p>
+
 # AI Hub
 
 One chat for the AIs you already pay for. Pick the ones you have (Claude, ChatGPT, Gemini, GitHub Copilot and more),
