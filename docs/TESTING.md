@@ -87,5 +87,5 @@ Status at the time of writing (December 2026). Update this table when you verify
 | Connector sign-in and use | **Not verified** end to end. Codex lists the connector as "Not logged in" before sign-in, as expected. Lovable's OAuth may not support Claude Code. |
 | Edit-while-running and network-drop resume with real AIs | **Not verified** with real AIs; verified in fake mode. |
 | "Singularity" task map | Verified in fake mode with 8 and with 4 chosen AIs: about 1.6-1.9 ms per frame, no console errors. Reduced-motion and keyboard focus not verified in a browser. |
-| Desktop installer | Built once (about 121 MB, unsigned). **Not rebuilt** after the catalog, connector and map changes; the NSIS install was not re-tested. |
+| Desktop installer | Rebuilt 2026-12-21 and released as v1.0.0. The unpacked app starts and serves the API (simulated mode). **Not verified:** the NSIS install and uninstall steps. Unsigned. |
 | Gemini terms of use | **Not confirmed** by Google. |

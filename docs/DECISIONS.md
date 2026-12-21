@@ -989,6 +989,19 @@ to a new public GitHub repository; and add a reminder in the main docs to push a
   repository straight away, and that this log gets an entry for it.
 - **Why:** the owner wants everything saved and synced all the time.
 
+### 14.4 Installer rebuilt and released as v1.0.0
+
+- **Decision / change:** rebuilt the installer with `npm run dist` and attached it to GitHub release `v1.0.0`, with
+  its SHA-256 in the release notes.
+- **Why:** the earlier installer predated `catalog.json`, the connectors, the Setup tabs and the Singularity map. The
+  owner approved the build and release.
+- **Alternatives:** no release (source only); rejected because the README points Windows users to the Releases page.
+- **Tested:** the app package contains `catalog.json` (8 AIs) and the new map code. The unpacked app was started in
+  simulated mode with a temporary data folder: it served the API on 127.0.0.1:4317 and listed all 8 AIs, then was
+  stopped.
+- **Not verified:** running the NSIS installer itself (install, shortcut, uninstall); the app with real AIs. The
+  installer is not code-signed, so SmartScreen warns.
+
 ---
 
 ## Strategies tried

@@ -9,6 +9,11 @@ Short record of what changed, newest first. The reasons, the alternatives and th
 
 - Nothing yet.
 
+## 2026-12-21: v1.0.0 release
+
+- Rebuilt the Windows installer (`AI Hub Setup 1.0.0.exe`, about 116 MB, unsigned) with the current catalog,
+  connectors and Singularity map, and attached it to GitHub release `v1.0.0`.
+
 ## 2026-12-21: Public repository and full documentation
 
 - Published the project as a public GitHub repository under the MIT licence.
